@@ -1,0 +1,35 @@
+#include <REGX51.H>
+
+sbit MOTOR = P2^0;   // Motor connected to P2.0
+
+unsigned char duty = 50;  // Duty cycle in %
+
+void delay(unsigned int t) {
+    unsigned int i, j;
+    for(i=0;i<t;i++)
+        for(j=0;j<1275;j++);
+}
+
+// Simple PWM using software
+void pwm_motor() {
+    unsigned int i;
+    for(i=0; i<100; i++) {
+        if(i < duty) {
+            MOTOR = 1;   // Motor ON
+        } else {
+            MOTOR = 0;   // Motor OFF
+        }
+        delay(1);  // Small step delay
+    }
+}
+
+void main() {
+    while(1) {
+        duty = 20;  // Slow
+        pwm_motor();
+        duty = 50;  // Medium
+        pwm_motor();
+        duty = 80;  // Fast
+        pwm_motor();
+    }
+}
